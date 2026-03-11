@@ -45,6 +45,7 @@ export async function signUp({
       id: data.user.id,
       username,
       display_name,
+      email: email.toLowerCase().trim(),
     });
 
     if (profileError && !profileError.message.includes("duplicate")) {
