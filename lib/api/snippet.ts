@@ -1,4 +1,8 @@
-import { Snippet, SnippetInsert, SnippetUpdate } from "@/types/snippet/snippet.types";
+import {
+  Snippet,
+  SnippetInsert,
+  SnippetUpdate,
+} from "@/types/snippet/snippet.types";
 import { createClient } from "../supabase/client";
 
 /**
@@ -35,7 +39,15 @@ export async function getSnippets(userId: string): Promise<Snippet[]> {
  * Fetch single snippet
  */
 export async function getSnippet(id: string): Promise<Snippet> {
+  if (!id) throw new Error("Snippet id is required");
   const supabase = createClient();
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  console.log("SERVER USER:", user);
+
   const { data, error } = await supabase
     .from("snippets")
     .select(
@@ -51,7 +63,9 @@ export async function getSnippet(id: string): Promise<Snippet> {
     `,
     )
     .eq("id", id)
-    .single();
+    .maybeSingle();
+
+  console.log(data, error, "sippet api");
 
   if (error) {
     throw new Error(error.message);
@@ -71,7 +85,7 @@ export async function createSnippet(snippet: SnippetInsert) {
     .select()
     .single();
 
-    console.log(data,error,"data");
+  console.log(data, error, "data");
 
   if (error) {
     throw new Error(error.message);

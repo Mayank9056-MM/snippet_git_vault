@@ -22,6 +22,7 @@ import { useCreateSnippet } from "../hooks/useCreateSnippet";
 import { useUpdateSnippet } from "../hooks/useUpdateSnippet";
 import { CodeEditor } from "./CodeEditor";
 import { TagsInput } from "./TagsInput";
+import { useSnippet } from "../hooks/useSnippet";
 
 // ─── Language list ─────────────────────────────────────────────────────────
 const LANGUAGES = [
@@ -74,12 +75,16 @@ function validate(data: SnippetFormData): FieldErrors {
 // ─── Props ─────────────────────────────────────────────────────────────────
 interface SnippetFormPageProps {
   /** Pass existing snippet to switch to edit mode */
-  snippet?: Snippet;
+  // snippet?: Snippet;
+  snippetId: string;
 }
 
 // ─── Component ─────────────────────────────────────────────────────────────
-export default function SnippetFormPage({ snippet }: SnippetFormPageProps) {
+export default function SnippetFormPage({ snippetId }: SnippetFormPageProps) {
   const router = useRouter();
+
+  const { data: snippet, isLoading } = useSnippet(snippetId!);
+
   const isEdit = !!snippet;
 
   const [form, setForm] = useState<SnippetFormData>({
