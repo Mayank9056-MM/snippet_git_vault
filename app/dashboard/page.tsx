@@ -1,20 +1,18 @@
 "use client";
 
-import { MobileBottomNav } from "@/components/layout/MobileNav";
-import { DashboardNavbar } from "@/components/layout/Navbar";
-import { DeleteConfirmDialog } from "@/features/snippet/components/DeleteConfirm";
-import {
-  DashboardTab,
-  FilterTabs,
-} from "@/features/snippet/components/FilterTabs";
-import { SnippetGrid } from "@/features/snippet/components/SnippetGrid";
-import { TagFilterChips } from "@/features/snippet/components/TagFilter";
-import { useFilteredSnippets } from "@/features/snippet/hooks/useFilteredSnippets";
-import { useSnippets } from "@/features/snippet/hooks/useSnippets";
-import { useSnippetStore } from "@/features/snippet/store/snippet-store";
 import { Snippet } from "@/types/snippet/snippet.types";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { useSnippets } from "@/features/snippet/hooks/useSnippets";
+import { useFilteredSnippets } from "@/features/snippet/hooks/useFilteredSnippets";
+import { useSnippetStore } from "@/features/snippet/store/snippet-store";
+import { DashboardNavbar } from "@/components/layout/Navbar";
+import { TagFilterChips } from "@/features/snippet/components/TagFilter";
+import { SnippetGrid } from "@/features/snippet/components/SnippetGrid";
+import { DeleteConfirmDialog } from "@/features/snippet/components/DeleteConfirm";
+import { SnippetDetailPanel } from "@/features/snippet/components/SnippetDetailPanel";
+import { MobileBottomNav } from "@/components/layout/MobileNav";
+import { DashboardTab, FilterTabs } from "@/features/snippet/components/FilterTabs";
 
 export default function DashboardPage() {
   const [activeTab, setActiveTab] = useState<DashboardTab>("all");
@@ -88,7 +86,11 @@ export default function DashboardPage() {
         />
       </main>
 
-      {/* Delete confirmation */}
+      {/* ── Snippet detail Sheet panel ───────────────────────────────────── */}
+      {/* Reads activeSnippetId from Zustand — no props needed */}
+      <SnippetDetailPanel />
+
+      {/* Delete confirmation (from card 3-dot menu) */}
       <DeleteConfirmDialog
         snippet={snippetToDelete}
         open={isDeleteOpen}
