@@ -2,10 +2,10 @@
 
 import { useMemo } from "react";
 import { DashboardTab } from "./FilterTabs";
-import { Snippet } from "@/types/snippet";
 import { SnippetGridSkeleton } from "./SnippetSkeleton";
 import { SnippetCard } from "./SnippetCard";
 import { EmptyState } from "./EmptyState";
+import { Snippet } from "@/types/snippet/snippet.types";
 
 interface SnippetGridProps {
   snippets: Snippet[];

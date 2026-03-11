@@ -133,13 +133,8 @@ export default function SnippetFormPage({ snippetId }: SnippetFormPageProps) {
   }, [form, isEditMode]);
 
   // Redirect callbacks passed to mutations
-  const createMutation = useCreateSnippet(() => {
-    localStorage.removeItem("snippet_draft");
-    router.back();
-  });
-  const updateMutation = useUpdateSnippet(() => {
-    router.back();
-  });
+  const createMutation = useCreateSnippet();
+  const updateMutation = useUpdateSnippet();
 
   const isPending = createMutation.isPending || updateMutation.isPending;
 
