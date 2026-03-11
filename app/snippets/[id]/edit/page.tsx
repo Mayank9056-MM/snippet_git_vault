@@ -1,13 +1,15 @@
-
 import SnippetFormPage from "@/features/snippet/components/SnippetForm";
-import { getSnippet } from "@/lib/api/snippet";
-import React from "react";
 
-const EditSnippetPage = async ({ params }: { params: { id: string } }) => {
-  const snippet = await getSnippet(params.id as string);
+const EditSnippetPage = async ({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) => {
+  const { id } = await params;
+
   return (
     <div>
-      <SnippetFormPage snippet={snippet} />
+      <SnippetFormPage snippetId={id} />
     </div>
   );
 };
