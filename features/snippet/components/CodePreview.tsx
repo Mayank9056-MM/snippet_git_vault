@@ -76,6 +76,7 @@ export function CodePreview({ code, language, showCopy = true }: CodePreviewProp
     const grammar = grammarKey ? Prism.languages[grammarKey] : null;
 
     if (grammar && visibleCode) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setHighlighted(Prism.highlight(visibleCode, grammar, grammarKey));
     } else {
       setHighlighted(

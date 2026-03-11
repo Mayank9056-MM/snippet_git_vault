@@ -102,6 +102,7 @@ function CodeBlock({ code, language }: { code: string; language: string }) {
     const key = PRISM_MAP[language.toLowerCase()];
     const grammar = key ? Prism.languages[key] : null;
     if (grammar) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setHtml(Prism.highlight(code, grammar, key));
     } else {
       setHtml(
@@ -213,6 +214,12 @@ function CodeBlock({ code, language }: { code: string; language: string }) {
   );
 }
 
+/**
+ * PublicSnippetPage is a page that displays a public snippet.
+ * It takes a Promise of an object with an 'id' property, which is used to fetch the public snippet.
+ * The page displays the snippet's title, description, tags, language, code, and author.
+ * If the snippet is not found, it will display a "Snippet not found" page.
+ */
 export default function PublicSnippetPage({
   params,
 }: {
@@ -226,7 +233,10 @@ export default function PublicSnippetPage({
     : "#888";
 
   const tags =
-    snippet?.snippet_tags?.map((st: any) => st.tags?.name ?? st.name) ?? [];
+    snippet?.snippet_tags?.map(
+      (st: { name?: string; tags?: { name?: string } }) =>
+        st.tags?.name ?? st.name,
+    ) ?? [];
 
   if (isLoading) {
     return (

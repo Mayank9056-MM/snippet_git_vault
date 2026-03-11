@@ -29,5 +29,5 @@ export default function EditSnippetPage() {
     );
   }
 
-  return <SnippetFormPage snippet={snippet} />;
+  return <SnippetFormPage snippetId={id} />;
 }

@@ -15,12 +15,12 @@ import {
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { CodePreview } from "./CodePreview";
-import { ShareMenu } from "./ShareMenu";
 import { LanguageBadge, VisibilityBadge } from "./LanguageBadge";
 import { useSnippet } from "@/features/snippet/hooks/useSnippet";
 import { useDeleteSnippet } from "@/features/snippet/hooks/useDeleteSnippet";
 import { useSnippetStore } from "@/features/snippet/store/snippet-store";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ShareMenu } from "./ShareMenu";
 
 const MIN_WIDTH = 360;
 const MAX_WIDTH = Math.min(typeof window !== "undefined" ? window.innerWidth - 64 : 960, 960);
@@ -50,7 +50,7 @@ function InlineDeleteConfirm({ title, onConfirm, onCancel, isPending }: InlineDe
         <div>
           <p className="text-sm font-semibold text-red-800">Delete this snippet?</p>
           <p className="text-xs text-red-600 mt-0.5 leading-relaxed">
-            <span className="font-medium">"{title}"</span> will be permanently deleted and cannot be undone.
+            <span className="font-medium">&quot;{title}&quot;</span> will be permanently deleted and cannot be undone.
           </p>
         </div>
       </div>

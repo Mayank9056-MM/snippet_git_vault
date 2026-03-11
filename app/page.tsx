@@ -54,13 +54,16 @@ async function getAllPublicSnippets(): Promise<PublicSnippet[]> {
         username,
         display_name
       )
-    `
+    `,
     )
     .eq("is_public", true)
     .order("created_at", { ascending: false });
 
   if (error) throw new Error(error.message);
-  return (data ?? []) as PublicSnippet[];
+  return (data ?? []).map((s) => ({
+    ...s,
+    profiles: s.profiles?.[0] ?? null,
+  }));
 }
 
 function useAllPublicSnippets() {
@@ -213,7 +216,7 @@ function SnippetCard({ snippet }: { snippet: PublicSnippet }) {
           <Badge
             variant="secondary"
             className={`shrink-0 text-[10px] px-2 py-0.5 font-medium rounded-md ${langColor(
-              snippet.language
+              snippet.language,
             )}`}
           >
             {snippet.language}
@@ -332,7 +335,7 @@ export default function HomePage() {
   useDebounce(
     searchInput,
     300,
-    useCallback((v: string) => setSearchQuery(v), [])
+    useCallback((v: string) => setSearchQuery(v), []),
   );
 
   const { data: snippets = [], isLoading } = useAllPublicSnippets();
@@ -351,7 +354,7 @@ export default function HomePage() {
           s.title.toLowerCase().includes(q) ||
           s.language.toLowerCase().includes(q) ||
           (s.description ?? "").toLowerCase().includes(q) ||
-          (s.profiles?.display_name ?? "").toLowerCase().includes(q)
+          (s.profiles?.display_name ?? "").toLowerCase().includes(q),
       );
     }
     if (selectedLang) {
@@ -457,7 +460,10 @@ export default function HomePage() {
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {filtered.length === 0 ? (
-              <PublicEmptyState hasFilters={hasFilters} onClear={clearFilters} />
+              <PublicEmptyState
+                hasFilters={hasFilters}
+                onClear={clearFilters}
+              />
             ) : (
               filtered.map((snippet) => (
                 <SnippetCard key={snippet.id} snippet={snippet} />

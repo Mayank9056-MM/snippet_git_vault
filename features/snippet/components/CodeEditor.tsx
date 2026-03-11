@@ -75,6 +75,7 @@ export function CodeEditor({
     if (grammar && value) {
       // Prism.highlight returns an HTML string with <span class="token ..."> wrappers
       const html = Prism.highlight(value, grammar, grammarKey);
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setHighlighted(html);
     } else {
       // Fallback: escape and show plain text

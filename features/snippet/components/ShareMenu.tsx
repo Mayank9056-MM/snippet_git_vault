@@ -12,7 +12,11 @@ import {
   Lock,
   UserPlus,
 } from "lucide-react";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
@@ -84,17 +88,20 @@ export function ShareMenu({ snippet, trigger }: ShareMenuProps) {
         {/* Header */}
         <div className="px-4 py-3 bg-gray-50 border-b border-gray-100">
           <p className="text-sm font-semibold text-gray-900">Share snippet</p>
-          <p className="text-xs text-gray-500 mt-0.5 truncate">{snippet.title}</p>
+          <p className="text-xs text-gray-500 mt-0.5 truncate">
+            {snippet.title}
+          </p>
         </div>
 
         <div className="p-4 space-y-4">
           {/* ── a) Public URL ──────────────────────────────────────────── */}
           <div className="space-y-2">
             <div className="flex items-center gap-1.5">
-              {snippet.is_public
-                ? <Globe className="w-3.5 h-3.5 text-emerald-500" />
-                : <Lock className="w-3.5 h-3.5 text-gray-400" />
-              }
+              {snippet.is_public ? (
+                <Globe className="w-3.5 h-3.5 text-emerald-500" />
+              ) : (
+                <Lock className="w-3.5 h-3.5 text-gray-400" />
+              )}
               <span className="text-xs font-semibold text-gray-700 uppercase tracking-wide">
                 Public URL
               </span>
@@ -108,21 +115,27 @@ export function ShareMenu({ snippet, trigger }: ShareMenuProps) {
                 <button
                   onClick={handleCopyLink}
                   className={`shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold transition-colors
-                    ${linkCopied
-                      ? "bg-emerald-50 border border-emerald-200 text-emerald-600"
-                      : "bg-orange-500 hover:bg-orange-600 text-white"
+                    ${
+                      linkCopied
+                        ? "bg-emerald-50 border border-emerald-200 text-emerald-600"
+                        : "bg-orange-500 hover:bg-orange-600 text-white"
                     }`}
                 >
                   {linkCopied ? (
-                    <><Check className="w-3 h-3" /> Copied!</>
+                    <>
+                      <Check className="w-3 h-3" /> Copied!
+                    </>
                   ) : (
-                    <><Link2 className="w-3 h-3" /> Copy</>
+                    <>
+                      <Link2 className="w-3 h-3" /> Copy
+                    </>
                   )}
                 </button>
               </div>
             ) : (
               <p className="text-xs text-gray-500 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
-                This snippet is <strong>private</strong>. Make it public to share via URL.
+                This snippet is <strong>private</strong>. Make it public to
+                share via URL.
               </p>
             )}
           </div>
@@ -153,10 +166,11 @@ export function ShareMenu({ snippet, trigger }: ShareMenuProps) {
                 disabled={addShare.isPending || !email.trim()}
                 className="h-9 px-3 bg-orange-500 hover:bg-orange-600 text-white text-xs shrink-0"
               >
-                {addShare.isPending
-                  ? <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                  : "Add"
-                }
+                {addShare.isPending ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  "Add"
+                )}
               </Button>
             </form>
 
@@ -199,14 +213,19 @@ export function ShareMenu({ snippet, trigger }: ShareMenuProps) {
               hover:border-orange-300 hover:bg-orange-50 transition-colors text-left group"
           >
             <div className="w-7 h-7 rounded-lg bg-gray-100 group-hover:bg-orange-100 flex items-center justify-center shrink-0 transition-colors">
-              {exportLoading
-                ? <Loader2 className="w-3.5 h-3.5 text-orange-500 animate-spin" />
-                : <ImageIcon className="w-3.5 h-3.5 text-gray-500 group-hover:text-orange-500 transition-colors" />
-              }
+              {exportLoading ? (
+                <Loader2 className="w-3.5 h-3.5 text-orange-500 animate-spin" />
+              ) : (
+                <ImageIcon className="w-3.5 h-3.5 text-gray-500 group-hover:text-orange-500 transition-colors" />
+              )}
             </div>
             <div>
-              <p className="text-xs font-semibold text-gray-800">Export as image</p>
-              <p className="text-xs text-gray-400">Download a styled PNG of this snippet</p>
+              <p className="text-xs font-semibold text-gray-800">
+                Export as image
+              </p>
+              <p className="text-xs text-gray-400">
+                Download a styled PNG of this snippet
+              </p>
             </div>
           </button>
         </div>
