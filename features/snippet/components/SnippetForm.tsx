@@ -24,9 +24,26 @@ import { TagsInput } from "./TagsInput";
 import { useSnippet } from "../hooks/useSnippet";
 
 const LANGUAGES = [
-  "TypeScript", "JavaScript", "Python", "Rust", "Go",
-  "SQL", "Bash", "CSS", "HTML", "Java", "PHP", "Ruby",
-  "Swift", "Kotlin", "C#", "C++", "C", "YAML", "JSON", "Markdown",
+  "TypeScript",
+  "JavaScript",
+  "Python",
+  "Rust",
+  "Go",
+  "SQL",
+  "Bash",
+  "CSS",
+  "HTML",
+  "Java",
+  "PHP",
+  "Ruby",
+  "Swift",
+  "Kotlin",
+  "C#",
+  "C++",
+  "C",
+  "YAML",
+  "JSON",
+  "Markdown",
 ] as const;
 
 interface SnippetFormData {
@@ -72,7 +89,7 @@ export default function SnippetFormPage({ snippetId }: SnippetFormPageProps) {
 
   // Only fetch when editing
   const { data: snippet, isLoading: isSnippetLoading } = useSnippet(
-    isEditMode ? snippetId : null
+    isEditMode ? snippetId : null,
   );
 
   const [form, setForm] = useState<SnippetFormData>(EMPTY_FORM);
@@ -105,7 +122,7 @@ export default function SnippetFormPage({ snippetId }: SnippetFormPageProps) {
       setForm(draft);
       setIsDraft(true);
     } catch {}
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []); // intentionally empty — run once on mount only
 
   // ── CREATE: auto-save to localStorage as user types ─────────────────────
@@ -126,7 +143,10 @@ export default function SnippetFormPage({ snippetId }: SnippetFormPageProps) {
 
   const isPending = createMutation.isPending || updateMutation.isPending;
 
-  const set = <K extends keyof SnippetFormData>(field: K, value: SnippetFormData[K]) => {
+  const set = <K extends keyof SnippetFormData>(
+    field: K,
+    value: SnippetFormData[K],
+  ) => {
     setForm((prev) => ({ ...prev, [field]: value }));
     if (errors[field as keyof FieldErrors]) {
       setErrors((prev) => ({ ...prev, [field]: undefined }));
@@ -186,7 +206,11 @@ export default function SnippetFormPage({ snippetId }: SnippetFormPageProps) {
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center space-y-3">
           <p className="text-gray-700 font-semibold">Snippet not found</p>
-          <Button variant="outline" size="sm" onClick={() => router.push("/dashboard")}>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => router.push("/dashboard")}
+          >
             Back to dashboard
           </Button>
         </div>
@@ -229,7 +253,6 @@ export default function SnippetFormPage({ snippetId }: SnippetFormPageProps) {
       {/* ── Form ── */}
       <main className="max-w-3xl mx-auto px-4 sm:px-6 py-6 pb-24 sm:pb-10">
         <form onSubmit={handleSubmit} noValidate className="space-y-5">
-
           {/* Title */}
           <div className="space-y-1.5">
             <Label className="text-xs font-semibold text-gray-700 uppercase tracking-wider">
@@ -246,7 +269,8 @@ export default function SnippetFormPage({ snippetId }: SnippetFormPageProps) {
             />
             {errors.title && (
               <p className="flex items-center gap-1.5 text-red-500 text-xs">
-                <AlertCircle className="w-3.5 h-3.5 shrink-0" />{errors.title}
+                <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                {errors.title}
               </p>
             )}
           </div>
@@ -257,7 +281,10 @@ export default function SnippetFormPage({ snippetId }: SnippetFormPageProps) {
               <Label className="text-xs font-semibold text-gray-700 uppercase tracking-wider">
                 Programming Language <span className="text-red-400">*</span>
               </Label>
-              <Select value={form.language} onValueChange={(v) => set("language", v)}>
+              <Select
+                value={form.language}
+                onValueChange={(v) => set("language", v)}
+              >
                 <SelectTrigger
                   className={`h-11 bg-white text-sm text-gray-900 border rounded-lg
                     focus:ring-1 focus:ring-orange-400 focus:border-orange-400 transition-colors
@@ -267,7 +294,11 @@ export default function SnippetFormPage({ snippetId }: SnippetFormPageProps) {
                 </SelectTrigger>
                 <SelectContent>
                   {LANGUAGES.map((lang) => (
-                    <SelectItem key={lang} value={lang.toLowerCase()} className="text-sm">
+                    <SelectItem
+                      key={lang}
+                      value={lang.toLowerCase()}
+                      className="text-sm"
+                    >
                       {lang}
                     </SelectItem>
                   ))}
@@ -275,7 +306,8 @@ export default function SnippetFormPage({ snippetId }: SnippetFormPageProps) {
               </Select>
               {errors.language && (
                 <p className="flex items-center gap-1.5 text-red-500 text-xs">
-                  <AlertCircle className="w-3.5 h-3.5 shrink-0" />{errors.language}
+                  <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                  {errors.language}
                 </p>
               )}
             </div>
@@ -310,7 +342,8 @@ export default function SnippetFormPage({ snippetId }: SnippetFormPageProps) {
             />
             {errors.code && (
               <p className="flex items-center gap-1.5 text-red-500 text-xs">
-                <AlertCircle className="w-3.5 h-3.5 shrink-0" />{errors.code}
+                <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                {errors.code}
               </p>
             )}
           </div>
@@ -319,7 +352,9 @@ export default function SnippetFormPage({ snippetId }: SnippetFormPageProps) {
           <div className="space-y-1.5">
             <Label className="text-xs font-semibold text-gray-700 uppercase tracking-wider">
               Description{" "}
-              <span className="text-gray-400 normal-case font-normal">(optional)</span>
+              <span className="text-gray-400 normal-case font-normal">
+                (optional)
+              </span>
             </Label>
             <Textarea
               placeholder="Describe what this snippet does and any dependencies it might have..."
@@ -336,14 +371,18 @@ export default function SnippetFormPage({ snippetId }: SnippetFormPageProps) {
           <div className="space-y-1.5">
             <Label className="text-xs font-semibold text-gray-700 uppercase tracking-wider">
               Tags{" "}
-              <span className="text-gray-400 normal-case font-normal">(optional)</span>
+              <span className="text-gray-400 normal-case font-normal">
+                (optional)
+              </span>
             </Label>
             <TagsInput
               tags={form.tags}
               onChange={(tags) => set("tags", tags)}
               placeholder="Add tag..."
             />
-            <p className="text-xs text-gray-400">Press Enter or comma to add a tag</p>
+            <p className="text-xs text-gray-400">
+              Press Enter or comma to add a tag
+            </p>
           </div>
         </form>
       </main>
