@@ -285,9 +285,9 @@ Trade-offs:
 
 - Application becomes tightly coupled with Supabase services.
 
-## Live Demo
+<!-- ## Live Demo
 
-https://snippetvault.vercel.app
+ -->
 
 ## 📸 Screenshots
 
