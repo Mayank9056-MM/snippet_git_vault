@@ -285,9 +285,10 @@ Trade-offs:
 
 - Application becomes tightly coupled with Supabase services.
 
-<!-- ## Live Demo
+## Live Demo
 
- -->
+https://snippet-git-vault-nquomlp1b-mayank9056-mms-projects.vercel.app/login
+
 
 ## 📸 Screenshots
 
