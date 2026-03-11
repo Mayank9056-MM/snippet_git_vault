@@ -250,3 +250,24 @@ export async function getPublicUserSnippets(username: string) {
 
   return data;
 }
+
+/**
+ * Look up a profile by email address.
+ * Returns null if no account exists with that email.
+ */
+export async function lookupProfileByEmail(email: string) {
+  const supabase = createClient();
+
+  // auth.users is not directly queryable from the client — we query
+  // your public profiles table which stores the same id as auth.users.
+  // Requires a `email` column on profiles, OR we join through auth RPC.
+  // Most setups expose email via a view or store it on profiles at signup.
+  const { data, error } = await supabase
+    .from("profiles")
+    .select("id, display_name, email")
+    .eq("email", email.toLowerCase().trim())
+    .maybeSingle();
+
+  if (error) throw new Error(error.message);
+  return data; // null if not found
+}
